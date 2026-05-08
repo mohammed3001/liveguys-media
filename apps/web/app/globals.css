@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+/* ─── liveguys Design System ─────────────────────────── */
+
+@theme {
+  /* Brand palette */
+  --color-brand-purple:   #a855f7;
+  --color-brand-pink:     #ec4899;
+  --color-brand-blue:     #3b82f6;
+  --color-brand-cyan:     #06b6d4;
+
+  /* Glass surfaces */
+  --color-glass-100: rgba(255,255,255,0.04);
+  --color-glass-200: rgba(255,255,255,0.07);
+  --color-glass-300: rgba(255,255,255,0.10);
+  --color-glass-border: rgba(255,255,255,0.10);
+
+  /* Background layers */
+  --color-bg-base:   #050507;
+  --color-bg-1:      #0d0d12;
+  --color-bg-2:      #12121a;
+  --color-bg-3:      #1a1a26;
+
+  /* Text */
+  --color-text-primary:   #f0f0f8;
+  --color-text-secondary: #9898b0;
+  --color-text-muted:     #5a5a70;
+
+  /* Radius */
+  --radius-glass: 16px;
+  --radius-card:  12px;
+  --radius-btn:   10px;
+
+  /* Animation */
+  --ease-glass: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Base ───────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+
+/* ─── Glass Utilities ────────────────────────────────── */
+
+.glass {
+  background: var(--color-glass-200);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-glass);
+}
+
+.glass-sm {
+  background: var(--color-glass-100);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-card);
+}
+
+.glass-dark {
+  background: rgba(5, 5, 7, 0.72);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+/* ─── Gradient Text ──────────────────────────────────── */
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-brand-purple), var(--color-brand-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cyan {
+  background: linear-gradient(135deg, var(--color-brand-blue), var(--color-brand-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glow Effects ───────────────────────────────────── */
+
+.glow-purple { box-shadow: 0 0 40px rgba(168, 85, 247, 0.25); }
+.glow-pink   { box-shadow: 0 0 40px rgba(236, 72, 153, 0.25); }
+.glow-blue   { box-shadow: 0 0 40px rgba(59, 130, 246, 0.20); }
+
+/* ─── Brand Button ───────────────────────────────────── */
+
+.btn-brand {
+  background: linear-gradient(135deg, var(--color-brand-purple), var(--color-brand-pink));
+  color: white;
+  font-weight: 600;
+  border-radius: var(--radius-btn);
+  padding: 0.625rem 1.5rem;
+  transition: opacity 0.2s var(--ease-glass), transform 0.2s var(--ease-glass), box-shadow 0.2s var(--ease-glass);
+}
+.btn-brand:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(168, 85, 247, 0.35);
+}
+.btn-brand:active { transform: translateY(0); }
+
+.btn-glass {
+  background: var(--color-glass-200);
+  color: var(--color-text-primary);
+  font-weight: 500;
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-btn);
+  padding: 0.625rem 1.5rem;
+  backdrop-filter: blur(12px);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease-glass);
+}
+.btn-glass:hover {
+  background: var(--color-glass-300);
+  border-color: rgba(255,255,255,0.18);
+  transform: translateY(-1px);
+}
+
+/* ─── Animated Background ────────────────────────────── */
+
+.bg-mesh {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(120, 40, 200, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(56, 100, 240, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 50% 100%, rgba(200, 40, 120, 0.10) 0%, transparent 60%),
+    var(--color-bg-base);
+}
+
+/* ─── Live Badge ─────────────────────────────────────── */
+
+.badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #ef4444;
+  color: white;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+}
+
+.badge-live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ─── Stream Card Hover ──────────────────────────────── */
+
+.stream-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  transition: transform 0.3s var(--ease-glass), box-shadow 0.3s var(--ease-glass);
+}
+.stream-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.stream-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* ─── Form Controls ──────────────────────────────────── */
+
+.input-glass {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: var(--radius-btn);
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  padding: 0.5rem 0.875rem;
+  transition: border-color 0.2s, background 0.2s;
+  outline: none;
+  width: 100%;
+}
+.input-glass::placeholder { color: var(--color-text-muted); }
+.input-glass:focus {
+  border-color: rgba(168, 85, 247, 0.5);
+  background: rgba(255,255,255,0.07);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.12);
+}
+
+/* ─── Buttons ─────────────────────────────────────────── */
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-brand-purple), var(--color-brand-pink));
+  color: white;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: var(--radius-btn);
+  padding: 0.5rem 1.25rem;
+  transition: opacity 0.2s, transform 0.2s var(--ease-glass), box-shadow 0.2s;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(168, 85, 247, 0.3);
+}
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+/* ─── Selection ──────────────────────────────────────── */
+
+::selection { background: rgba(168, 85, 247, 0.3); color: white; }

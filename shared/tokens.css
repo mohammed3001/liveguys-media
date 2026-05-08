@@ -1,0 +1,86 @@
+/* Design tokens — Live (creator streaming platform) */
+:root {
+  /* Brand — vibrant duo: hot magenta + electric violet, accented with live-red */
+  --brand-1: #FF2E93;      /* magenta */
+  --brand-2: #7B3BFF;      /* violet */
+  --brand-3: #00E5C7;      /* mint (accent) */
+  --brand-live: #FF3B55;   /* live red */
+  --brand-gold: #FFC53D;   /* gifts */
+
+  --gradient-brand: linear-gradient(135deg, #FF2E93 0%, #7B3BFF 100%);
+  --gradient-live: linear-gradient(135deg, #FF3B55 0%, #FF2E93 100%);
+  --gradient-gift: linear-gradient(135deg, #FFC53D 0%, #FF6B9D 60%, #7B3BFF 100%);
+  --gradient-private: linear-gradient(135deg, #7B3BFF 0%, #FF2E93 50%, #FF6B3D 100%);
+  --gradient-locked: linear-gradient(135deg, #2A1B3D 0%, #44318D 50%, #8B3FBF 100%);
+
+  /* Neutrals — warm off-blacks, subtly tinted */
+  --ink-0: #0B0710;   /* app bg dark */
+  --ink-1: #15101C;
+  --ink-2: #221A2E;
+  --ink-3: #332847;
+  --ink-fg: #FFFFFF;
+  --ink-fg-2: #E8E2F0;
+  --ink-fg-3: rgba(255,255,255,0.62);
+  --ink-fg-4: rgba(255,255,255,0.38);
+
+  /* Light mode */
+  --paper-0: #FBF8FF;
+  --paper-1: #FFFFFF;
+  --paper-2: #F3EDFA;
+  --paper-3: #E7DEF2;
+  --paper-fg: #15101C;
+  --paper-fg-2: #3B2F52;
+  --paper-fg-3: rgba(21,16,28,0.62);
+  --paper-fg-4: rgba(21,16,28,0.38);
+
+  /* Radius scale — tweakable */
+  --r-xs: 8px;
+  --r-s: 12px;
+  --r-m: 18px;
+  --r-l: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* Spacing */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 48px;
+
+  /* Type */
+  --font-ar: 'Rubik', 'Cairo', 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-en: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-theme="light"] {
+  --bg-0: var(--paper-0);
+  --bg-1: var(--paper-1);
+  --bg-2: var(--paper-2);
+  --bg-3: var(--paper-3);
+  --fg: var(--paper-fg);
+  --fg-2: var(--paper-fg-2);
+  --fg-3: var(--paper-fg-3);
+  --fg-4: var(--paper-fg-4);
+}
+[data-theme="dark"], :root {
+  --bg-0: var(--ink-0);
+  --bg-1: var(--ink-1);
+  --bg-2: var(--ink-2);
+  --bg-3: var(--ink-3);
+  --fg: var(--ink-fg);
+  --fg-2: var(--ink-fg-2);
+  --fg-3: var(--ink-fg-3);
+  --fg-4: var(--ink-fg-4);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-en);
+  background: var(--bg-0);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+[dir="rtl"] body,
+[lang="ar"] body {
+  font-family: var(--font-ar);
+}

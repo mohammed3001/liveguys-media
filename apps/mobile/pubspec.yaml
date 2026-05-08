@@ -1,0 +1,94 @@
+name: liveguys
+description: liveguys — live streaming and exclusive content platform
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Auth & Backend
+  supabase_flutter: ^2.8.4
+
+  # KYC — Didit official Flutter SDK
+  # https://docs.didit.me/integration/native-sdks/flutter-sdk
+  didit_sdk: ^3.4.5
+
+  # Live Streaming
+  livekit_client: ^2.3.5
+
+  # Video Player
+  video_player: ^2.9.2
+  chewie: ^1.8.5
+
+  # Camera (for KYC selfie + stream)
+  camera: ^0.11.0+2
+
+  # State management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Navigation
+  go_router: ^14.6.2
+
+  # HTTP
+  dio: ^5.8.0+1
+
+  # Media picker
+  image_picker: ^1.1.2
+
+  # Storage
+  flutter_secure_storage: ^9.2.4
+  shared_preferences: ^2.3.4
+
+  # Local database — persists upload queue, draft posts, feed cache
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.4
+
+  # Background execution — upload queue survives app kill on Android
+  workmanager: ^0.9.0
+
+  # Permission handling
+  permission_handler: ^11.3.1
+
+  # App links / deep links (custom scheme + universal links)
+  app_links: ^6.4.0
+
+  # UUID generation for upload job IDs
+  uuid: ^4.5.1
+
+  # UI
+  cached_network_image: ^3.4.1
+  shimmer: ^3.0.0
+  flutter_svg: ^2.0.17
+
+  # Payments (WebView for gateway redirects)
+  webview_flutter: ^4.10.0
+
+  # RevenueCat — cross-platform subscription management
+  purchases_flutter: ^8.0.0
+
+  # Push Notifications
+  firebase_core: ^3.12.1
+  firebase_messaging: ^15.2.4
+
+  # Monitoring
+  sentry_flutter: ^8.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.4.14
+  riverpod_generator: ^2.6.3
+  json_serializable: ^6.9.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/

@@ -1,0 +1,15 @@
+name: liveguys-dev
+
+# Port overrides — avoids conflicts with aitools_db (5432), aitools_redis (6379), aitools_search (7700)
+services:
+  postgres:
+    ports:
+      - "5433:5432"
+
+  redis:
+    ports:
+      - "6380:6379"
+
+  meilisearch:
+    ports:
+      - "7701:7700"

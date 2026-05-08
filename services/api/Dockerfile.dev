@@ -1,0 +1,22 @@
+FROM node:22-alpine
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN corepack enable
+
+WORKDIR /app
+
+# Install dependencies first (cached layer)
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY packages/ ./packages/
+COPY services/api/package.json ./services/api/
+
+RUN pnpm install --frozen-lockfile
+
+# Copy source (volume-mounted in dev, so this is just a fallback)
+COPY services/api/ ./services/api/
+
+WORKDIR /app/services/api
+
+EXPOSE 4800
+
+CMD ["pnpm", "dev"]

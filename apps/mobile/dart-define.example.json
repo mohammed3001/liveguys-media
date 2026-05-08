@@ -1,0 +1,10 @@
+{
+  "SUPABASE_URL": "https://your-project.supabase.co",
+  "SUPABASE_ANON_KEY": "your-anon-key",
+  "API_BASE_URL": "https://api.liveguys.app",
+  "SENTRY_DSN": "https://your-sentry-dsn@sentry.io/project",
+  "APP_ENV": "production",
+  "LIVEKIT_WS_URL": "wss://your-livekit.liveguys.app",
+  "REVENUECAT_API_KEY_IOS": "appl_...",
+  "REVENUECAT_API_KEY_ANDROID": "goog_..."
+}
